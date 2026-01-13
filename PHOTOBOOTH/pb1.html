@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title></title>
+<style>
+html{      
+  height:100%;
+}
+
+body {
+  margin:0;
+}
+
+.bg {
+  animation:slide 3s ease-in-out infinite alternate;
+  background-image: linear-gradient(-40deg, rgb(23, 24, 26) 50%, rgb(0, 0, 0) 50%);
+  bottom:0;
+  left:-50%;
+  opacity:.5;
+  position:fixed;
+  right:-50%;
+  top:0;
+  z-index:-1;
+}
+
+.bg2 {
+  animation-direction:alternate-reverse;
+  animation-duration:4s;
+}
+
+.bg3 {
+  animation-duration:5s;
+}
+
+@keyframes slide {
+  0% { transform:translateX(-25%); }
+  100% { transform:translateX(25%); }
+}
+
+.content{
+  margin: 50px;
+}
+
+:root{
+  --diamond-width: 16vw;
+  --color-bg: hsl(26, 21%, 79%);
+}
+
+*,*::before,*::after{
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.play-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #aaa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 0 10px rgba(255,255,255,0.4);
+  transition: 0.2s;
+}
+
+.play-btn:hover {
+  transform: scale(1.1);
+  background: #ddd;
+}
+
+.play-btn:active {
+  transform: scale(0.95);
+}
+
+.play-btn::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 14px solid black;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  margin-left: 3px;
+}
+
+.page{
+  display: grid;
+  place-content: center;
+  width: 100%;
+  min-height: 100svh;
+}
+
+.diamond{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  padding: 2rem;
+  gap: 1.4rem;
+}
+
+.diamond_item{
+  aspect-ratio: 1;
+  position: relative;
+  min-width: var(--diamond-width);
+  background-color: gray;
+  border: 10px solid  var(--color-bg);
+  border-radius: 1px;
+ 
+  animation: diamondReveal 1s cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+}
+
+.diamond_item:nth-child(1), .diamond_item:nth-child(4){ translate:0 55%; }
+.diamond_item:nth-child(2), .diamond_item:nth-child(3){ translate:0 -25%; }
+.diamond_item:nth-child(6), .diamond_item:nth-child(7){ translate: 0 25%; }
+.diamond_item:nth-child(5){ opacity: 0; }
+
+.diamond_item:nth-child(1){ animation-delay: 0s; }
+.diamond_item:nth-child(2){ animation-delay: 0.2s; }
+.diamond_item:nth-child(3){ animation-delay: 0.4s; }
+.diamond_item:nth-child(4){ animation-delay: 0.6s; }
+.diamond_item:nth-child(7){ animation-delay: 0.8s; }
+.diamond_item:nth-child(6){ animation-delay: 1s; }
+
+.diamond_item:last-child{
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  rotate: -45deg;
+  translate: -50% -50%;
+  outline: 5px solid var(--color-bg);
+  animation-delay: 1.2s;
+}
+.play-btn::before {
+  content: '';
+  display: block;       
+  width: 0;
+  height: 0;
+  border-left: 14px solid black;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  margin-left: 3px;
+}
+
+.diamond_item:last-child .diamond_img{
+  rotate:45deg;
+  scale:1.4;
+}
+
+.diamond_img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes diamondReveal{
+  from{
+    clip-path: polygon(50% 50%,50% 50%,50% 50%,50% 50%)
+  }
+  to{
+    clip-path: polygon(50% -100%, 200% 50%, 50% 200%, -100% 50%);    
+  }
+}
+
+.diamond img:hover{
+  scale: 1.1;
+  transition: ease-in-out 0.1s;
+}
+
+.diamond_item:last-child:hover{
+  scale:1.1;
+  transition: ease-in-out 0.1s;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="bg"></div>
+<div class="bg bg2"></div>
+<div class="bg bg3"></div>
+
+<div class="play-btn" onclick="document.getElementById('bgAudio').play();" autoplay></div>
+<audio id="bgAudio">
+  <source src="paperRings.mp3">
+</audio>
+
+<div class="content">
+  <main class="page">
+    <section class="diamond">
+
+      <figure class="diamond_item"><img src="myka.jpg" class="diamond_img"></figure>
+      <figure class="diamond_item"><img src="je.jpg" class="diamond_img"></figure>
+      <figure class="diamond_item"><img src="jhe.jpg" class="diamond_img"></figure>
+      <figure class="diamond_item"><img src="mara.jpg" class="diamond_img"></figure>
+      <figure class="diamond_item"><img src="ash.jpg" class="diamond_img"></figure>
+      <figure class="diamond_item"><img src="ash.jpg" class="diamond_img"></figure>
+      <figure class="diamond_item"><img src="anton.jpg" class="diamond_img"></figure>
+      <figure class="diamond_item"><img src="rose.jpg" class="diamond_img"></figure>
+
+    </section>
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+    <head> <title> </title>
+    <style>
+
+        :root{
+
+        }
+
+        html, body{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            background-color: #3c946b;
+            background-image: radial-gradient(
+             #3c946b,
+              #3c7894,
+               #3c5894
+            );
+            min-height: 100vh;
+            background-size: 500% 500%;
+            animation: move 10s alternate infinite;
+        }
+
+        @keyframes move{
+            from{
+                background-position: 0% 0%;
+            }
+            to {
+                background-position: 100% 100%
+        }
+    }
+        .manga{ 
+            padding: 10px;
+            max-width: 600px;
+            margin: 50px auto;
+            display: grid;
+            grid-gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-auto-rows: 240px;
+            grid-auto-flow:dense;
+        }
+        .h{
+            grid-column: span 2;
+        }
+        .v{
+            grid-row: span 2;
+        }
+        .b{
+            grid-column: span 2;
+        }
+        .manga div img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: solid 15px white;          
+            }
+        .manga div img:hover{
+            scale: 1.1;
+            transition: ease-in-out 0.1s;
+            box-shadow: 2px 2px 2px 2px rgb(3, 21, 34);
+        }
+        .dialogue{
+            display: none;
+            text-align: center;
+            background-color: white;
+            box-shadow: 2px 2px 2px 2px rgb(3, 21, 34);
+            padding: 10px;
+            min-width: 10%;
+            max-width: 50%;
+            position: absolute;
+            font-family: monospace;
+            font-size: 50px;
+            border-radius: 10px;
+        }
+        .dialogue::after {
+        content: "";
+        position: absolute;
+        right: -15px;
+        top: 20px;
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 15px solid  rgb(3, 21, 34);
+}
+        #oned{
+            top: 35%;
+            left: 5%;
+        }
+
+         #twod{
+            top: 65%;
+            left: 10%;
+        }
+         #fourd{
+            top: 100%;
+            left: 15%;
+        }
+         #fived{
+            top:  140%;
+            left: 10%;
+        }
+         #threed{
+            display: none;
+            top: 90%;
+            right: 2%;
+            text-align: center;
+            background-color: white;
+            box-shadow: 2px 2px 2px 2px rgb(3, 21, 34);
+            padding: 10px;
+            min-width: 10%;
+            max-width: 50%;
+            position: absolute;
+            font-family: monospace;
+            font-size: 50px;
+            border-radius: 10px;
+        }
+        #threed::after {
+            content: "";
+            position: absolute;
+            left: -15px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 15px solid  rgb(3, 21, 34);
+            }
+        
+        #one:hover #oned {
+            display: block;
+        }
+         #two:hover #twod {
+            display: block;
+        }
+         #three:hover #threed {
+            display: block;
+        }
+         #four:hover #fourd {
+            display: block;
+        }
+         #five:hover #fived {
+            display: block;
+        }
+        h1{
+            text-align: center;
+            font-family: fantasy;
+            font-size: 50px;
+            font-weight: 500;
+            color: white;
+            text-shadow: 3px 3px rgb(25, 22, 35);
+        }
+
+
+
+    </style></head>
+    <body>
+    <h1> KOPYAHAN BOIS WENT OUT FOR A BITE</h1>
+    <div class="manga">
+        <div class="h" id="one"> <img src="1.jpg"> 
+        <div class="dialogue" id="oned">Mcdo! Mcdo!</div></div>
+
+        <div class="n" id="two"> <img src="2.jpg"> 
+        <div class="dialogue" id="twod">Uy yung <br>bangka!</div></div>
+        
+        <div class="v"id="three"> <img src="3.jpg"> 
+        <div  id="threed">NALULUNOD SI <br>KENT!!</div></div>
+
+        <div class="n" id="four"> <img src="4.jpg"> 
+        <div class="dialogue" id="fourd">rawr</div></div>
+
+        <div class="b" id="five"> <img src="5.jpg"> 
+        <div class="dialogue" id="fived">*Chomp*</div></div>
+    </div>
+    </body>
+</html>

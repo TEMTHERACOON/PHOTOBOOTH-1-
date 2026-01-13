@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Photobooth Dino Game</title>
+    <link rel="stylesheet" href="Dino.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+.game-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+
+.game {
+    width: 600px;
+    height: 200px;
+    border-bottom: 2px solid black;
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    max-width: 100%;
+}
+
+
+#score {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+
+#player {
+    width: 50px;
+    height: 50px;
+    background-image: url("roy.jpg");
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+    border-radius: 5px;
+}
+
+
+.jump {
+    animation: jump 0.5s linear;
+}
+
+
+@keyframes jump {
+    0% { bottom: 0; }
+    50% { bottom: 100px; }
+    100% { bottom: 0; }
+}
+
+
+#cactus {
+    width: 25px;
+    height: 60px;
+    background-image: url("cactus.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    position: absolute;
+    bottom: 0;
+    left: 600px;
+    animation: cactusMove 1.5s infinite linear;
+}
+
+
+@keyframes cactusMove {
+    0% { left: 600px; }
+    100% { left: -20px; }
+}
+
+
+.hint {
+    margin-top: 10px;
+    color: #666;
+    text-align: center;
+    padding: 0 10px;
+}
+
+
+.photobooth-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    width: 600px;
+    text-align: center;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+
+.photobooth-title {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+
+.photobooth-subtitle {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 16px;
+    padding: 0 10px;
+}
+
+
+.upload-area {
+    border: 3px dashed #4CAF50;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    margin-bottom: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background-color: #f9f9f9;
+    margin: 0 10px 25px 10px;
+}
+
+
+.upload-area:hover {
+    border-color: #45a049;
+    background-color: #f0f8f0;
+    transform: translateY(-3px);
+}
+
+
+.upload-area i {
+    font-size: 64px;
+    color: #4CAF50;
+    margin-bottom: 15px;
+}
+
+
+.image-preview-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0 10px;
+}
+
+
+.image-preview {
+    width: 130px;
+    height: 130px;
+    border: 3px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 0 0 auto;
+}
+
+
+.image-preview:hover {
+    border-color: #4CAF50;
+    transform: scale(1.05);
+}
+
+
+.image-preview.selected {
+    border-color: #2196F3;
+    box-shadow: 0 0 15px rgba(33, 150, 243, 0.7);
+}
+
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.image-number {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+.select-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    margin-top: 25px;
+    transition: background-color 0.3s;
+    font-weight: bold;
+    width: calc(100% - 20px);
+    max-width: 300px;
+}
+
+
+.select-button:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}
+
+
+.select-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+.selected-dino-name {
+    color: #4CAF50;
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+
+.game-title {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 24px;
+    text-align: center;
+    padding: 0 10px;
+}
+
+
+.empty-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #999;
+    font-size: 48px;
+}
+
+
+.mobile-controls {
+    display: none;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 300px;
+}
+
+
+.jump-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 20px;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    user-select: none;
+    touch-action: manipulation;
+}
+
+
+@media (max-width: 768px) {
+    body {
+        margin-top: 20px;
+        padding: 10px;
+        justify-content: flex-start;
+        min-height: calc(100vh - 20px);
+    }
+   
+    .photobooth-container,
+    .game {
+        width: 95vw;
+        max-width: 500px;
+    }
+   
+    .photobooth-container {
+        padding: 20px 15px;
+        margin: 0 auto;
+    }
+   
+    .image-preview-container {
+        gap: 10px;
+    }
+   
+    .image-preview {
+        width: calc(50% - 20px);
+        max-width: 120px;
+        height: 120px;
+    }
+   
+    .game {
+        height: 150px;
+        width: 95vw;
+        max-width: 500px;
+    }
+   
+    #player {
+        width: 40px;
+        height: 40px;
+        left: 30px;
+    }
+   
+    @keyframes jump {
+        0% { bottom: 0; }
+        50% { bottom: 70px; }
+        100% { bottom: 0; }
+    }
+   
+    #cactus {
+        width: 20px;
+        height: 50px;
+    }
+   
+    @keyframes cactusMove {
+        0% { left: 100%; }
+        100% { left: -20px; }
+    }
+   
+    .photobooth-title {
+        font-size: 24px;
+    }
+   
+    .upload-area {
+        padding: 30px 15px;
+        margin: 0 5px 20px 5px;
+    }
+   
+    .upload-area i {
+        font-size: 48px;
+    }
+   
+    .select-button {
+        width: calc(100% - 30px);
+        max-width: 280px;
+        padding: 15px 20px;
+        font-size: 16px;
+    }
+   
+    .mobile-controls {
+        display: flex;
+        justify-content: center;
+    }
+   
+    #score {
+        font-size: 20px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .photobooth-container,
+    .game {
+        width: 100%;
+        max-width: 100%;
+    }
+   
+    .photobooth-container {
+        padding: 15px 10px;
+        border-radius: 10px;
+    }
+   
+    .image-preview {
+        width: calc(50% - 15px);
+        height: 100px;
+        max-width: none;
+    }
+   
+    .image-number {
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+    }
+   
+    .game {
+        height: 130px;
+    }
+   
+    #player {
+        width: 35px;
+        height: 35px;
+        left: 20px;
+    }
+   
+    @keyframes jump {
+        0% { bottom: 0; }
+        50% { bottom: 60px; }
+        100% { bottom: 0; }
+    }
+   
+    #cactus {
+        width: 15px;
+        height: 40px;
+    }
+   
+    .photobooth-title {
+        font-size: 22px;
+    }
+   
+    .photobooth-subtitle {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+   
+    .upload-area {
+        padding: 25px 10px;
+    }
+   
+    .upload-area h3 {
+        font-size: 18px;
+    }
+   
+    .upload-area p {
+        font-size: 14px;
+    }
+   
+    .game-title {
+        font-size: 20px;
+    }
+   
+    .hint {
+        font-size: 14px;
+    }
+   
+    .jump-button {
+        width: 70px;
+        height: 70px;
+        font-size: 14px;
+    }
+}
+
+
+@media (max-width: 320px) {
+    .image-preview {
+        width: calc(50% - 10px);
+        height: 90px;
+    }
+   
+    .game {
+        height: 120px;
+    }
+   
+    .photobooth-title {
+        font-size: 20px;
+    }
+   
+    .select-button {
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+}
+
+
+</style>
+</head>
+<body>
+    
+</body>
+    <script>
+        
+const player = document.getElementById("player");
+const cactus = document.getElementById("cactus");
+let isJumping = false;
+let score = 0;
+let gameStarted = false;
+let isGameOver = false;
+let selectedImage = null;
+
+const scoreElement = document.createElement("div");
+scoreElement.id = "score";
+scoreElement.textContent = `Score: ${score}`;
+document.body.insertBefore(scoreElement, document.querySelector(".game"));
+
+document.addEventListener('DOMContentLoaded', function() {
+    const photoboothHTML = `
+        <div class="photobooth-container" id="photoboothContainer">
+            <h2 class="photobooth-title">Photobooth Dino Game</h2>
+            <p class="photobooth-subtitle">Upload at least 1 image, then select it to be your dino player!</p>
+            
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-camera"></i>
+                <h3>Click to upload images</h3>
+                <p>Upload 1-4 images to choose from</p>
+                <input type="file" id="imageUpload" accept="image/*" multiple style="display: none;">
+            </div>
+            
+            <div class="image-preview-container" id="imagePreviewContainer">
+                <div class="image-preview">
+                    <div class="image-number">1</div>
+                    <div class="empty-preview">
+                        <i class="fas fa-image"></i>
+                    </div>
+                </div>
+                <div class="image-preview">
+                    <div class="image-number">2</div>
+                    <div class="empty-preview">
+                        <i class="fas fa-image"></i>
+                    </div>
+                </div>
+                <div class="image-preview">
+                    <div class="image-number">3</div>
+                    <div class="empty-preview">
+                        <i class="fas fa-image"></i>
+                    </div>
+                </div>
+                <div class="image-preview">
+                    <div class="image-number">4</div>
+                    <div class="empty-preview">
+                        <i class="fas fa-image"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="select-button" id="selectDinoButton" disabled>Select as Dino & Start Game</button>
+        </div>
+        
+        <div class="game-container" id="gameContainer">
+            <h2 class="game-title">Dino Game <span id="dinoPlayerName"></span></h2>
+            <div class="game">
+                <div id="player"></div>
+                <div id="cactus"></div>
+            </div>
+            <p class="hint">Press SPACE or click to jump</p>
+            <div class="mobile-controls">
+                <button class="jump-button" id="mobileJumpButton">JUMP</button>
+            </div>
+        </div>
+    `;
+    
+    document.body.innerHTML = photoboothHTML;
+    
+    const uploadArea = document.getElementById('uploadArea');
+    const imageUpload = document.getElementById('imageUpload');
+    const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+    const selectDinoButton = document.getElementById('selectDinoButton');
+    const dinoPlayerName = document.getElementById('dinoPlayerName');
+    const photoboothContainer = document.getElementById('photoboothContainer');
+    const gameContainer = document.getElementById('gameContainer');
+    const mobileJumpButton = document.getElementById('mobileJumpButton');
+    
+    let uploadedImages = [];
+    
+    uploadArea.addEventListener('click', () => {
+        imageUpload.click();
+    });
+    
+    imageUpload.addEventListener('change', (event) => {
+        const files = Array.from(event.target.files);
+        
+        files.forEach((file, index) => {
+            if (uploadedImages.length >= 4) return;
+            
+            const reader = new FileReader();
+            
+            reader.onload = (e) => {
+                uploadedImages.push({
+                    id: uploadedImages.length,
+                    src: e.target.result,
+                    name: `Dino ${uploadedImages.length + 1}`
+                });
+                
+                updateImagePreviews();
+                
+                if (uploadedImages.length >= 1) {
+                    selectDinoButton.disabled = false;
+                }
+            };
+            
+            reader.readAsDataURL(file);
+        });
+        
+        event.target.value = '';
+    });
+    
+    function updateImagePreviews() {
+        const previews = imagePreviewContainer.querySelectorAll('.image-preview');
+        
+        previews.forEach((preview, index) => {
+            if (index < uploadedImages.length) {
+                const image = uploadedImages[index];
+                preview.innerHTML = `
+                    <div class="image-number">${index + 1}</div>
+                    <img src="${image.src}" alt="${image.name}">
+                `;
+                
+                preview.addEventListener('click', () => {
+                    previews.forEach(p => p.classList.remove('selected'));
+                    preview.classList.add('selected');
+                    selectedImage = image;
+                });
+                
+                if (index === 0 && !selectedImage) {
+                    preview.classList.add('selected');
+                    selectedImage = image;
+                }
+            } else {
+                preview.innerHTML = `
+                    <div class="image-number">${index + 1}</div>
+                    <div class="empty-preview">
+                        <i class="fas fa-image"></i>
+                    </div>
+                `;
+                preview.onclick = null;
+                preview.classList.remove('selected');
+            }
+        });
+    }
+    
+    selectDinoButton.addEventListener('click', () => {
+        if (!selectedImage && uploadedImages.length > 0) {
+            selectedImage = uploadedImages[0];
+        }
+        
+        if (!selectedImage) return;
+        
+        const playerElement = document.getElementById('player');
+        playerElement.style.backgroundImage = `url('${selectedImage.src}')`;
+        
+        dinoPlayerName.textContent = `- ${selectedImage.name}`;
+        
+        photoboothContainer.style.display = 'none';
+        gameContainer.style.display = 'flex';
+        
+        gameStarted = true;
+        
+        if (window.innerWidth <= 768) {
+            alert('Game starting! Tap the JUMP button or screen to jump over cacti!');
+        } else {
+            alert('Game starting! Press SPACE or click to jump over cacti!');
+        }
+        
+        adjustGameForMobile();
+    });
+    
+    function adjustGameForMobile() {
+        const gameElement = document.querySelector('.game');
+        const cactusElement = document.getElementById('cactus');
+        
+        if (window.innerWidth <= 768) {
+            cactusElement.style.left = '100%';
+            const animationDuration = parseFloat(getComputedStyle(cactusElement).animationDuration);
+            cactusElement.style.animationDuration = `${Math.max(1.0, animationDuration)}s`;
+        }
+    }
+    
+    mobileJumpButton.addEventListener('click', jump);
+    mobileJumpButton.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        jump();
+    });
+    
+    updateImagePreviews();
+    
+    window.addEventListener('resize', function() {
+        if (gameStarted) {
+            adjustGameForMobile();
+        }
+    });
+});
+
+function jump() {
+    if (!gameStarted) return;
+    if (isJumping) return;
+    
+    isJumping = true;
+    const playerElement = document.getElementById('player');
+    playerElement.classList.add('jump');
+    
+    setTimeout(() => {
+        playerElement.classList.remove('jump');
+        isJumping = false;
+    }, 500);
+}
+
+function increaseScore() {
+    if (gameStarted && !isGameOver) {
+        score++;
+        const scoreElement = document.getElementById('score');
+        scoreElement.textContent = `Score: ${score}`;
+        
+        if (score % 100 === 0) {
+            const cactus = document.getElementById('cactus');
+            const currentSpeed = parseFloat(getComputedStyle(cactus).animationDuration);
+            cactus.style.animationDuration = `${Math.max(0.5, currentSpeed * 0.9)}s`;
+        }
+    }
+}
+
+setInterval(increaseScore, 100);
+
+function checkCollision() {
+    if (!gameStarted || isGameOver) return;
+    
+    const playerElement = document.getElementById('player');
+    const cactusElement = document.getElementById('cactus');
+    
+    const playerRect = playerElement.getBoundingClientRect();
+    const cactusRect = cactusElement.getBoundingClientRect();
+    const gameRect = document.querySelector('.game').getBoundingClientRect();
+    
+    const playerLeft = playerRect.left - gameRect.left;
+    const playerRight = playerRect.right - gameRect.left;
+    const playerBottom = playerRect.bottom - gameRect.top;
+    
+    const cactusLeft = cactusRect.left - gameRect.left;
+    const cactusRight = cactusRect.right - gameRect.left;
+    const cactusTop = cactusRect.top - gameRect.top;
+    
+    const collisionTolerance = window.innerWidth <= 480 ? 5 : 10;
+    
+    if (
+        playerRight > cactusLeft + collisionTolerance &&
+        playerLeft < cactusRight - collisionTolerance &&
+        playerBottom > cactusTop
+    ) {
+        if (!isGameOver) {
+            isGameOver = true;
+            
+            cactusElement.style.animationPlayState = 'paused';
+            
+            setTimeout(() => {
+                const playAgain = confirm(`Game Over!\nFinal Score: ${score}\n\nPlay again?`);
+                if (playAgain) {
+                    location.reload();
+                }
+            }, 100);
+        }
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.code === "Space") {
+        event.preventDefault();
+        jump();
+    }
+    
+    if (event.code === "KeyR" && isGameOver) {
+        location.reload();
+    }
+});
+
+document.addEventListener("click", function(event) {
+    if (event.target.id !== 'mobileJumpButton' && event.target.id !== 'imageUpload') {
+        jump();
+    }
+});
+
+document.addEventListener("touchstart", function(event) {
+    if (event.target.id !== 'mobileJumpButton' && event.target.id !== 'imageUpload' && gameStarted) {
+        event.preventDefault();
+        jump();
+    }
+}, { passive: false });
+
+setInterval(checkCollision, 10);
+
+
+    </script>
+</body>
+</html>
